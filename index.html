@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSHSHSH | Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #111; padding: 40px; border-radius: 25px; border: 2px solid #00ff88; text-align: center; width: 320px; box-shadow: 0 0 30px rgba(0,255,136,0.15); }
+        h1 { color: #00ff88; font-size: 28px; margin-bottom: 10px; }
+        input { width: 100%; padding: 14px; margin-bottom: 15px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 12px; box-sizing: border-box; text-align: center; font-size: 16px; }
+        button { width: 100%; padding: 14px; background: #00ff88; color: #000; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        .status { margin-top: 25px; font-size: 18px; color: #00ff88; display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>HSHSHSH</h1>
+        <div id="login-form">
+            <p>ناو بنووسە بۆ پشکنین:</p>
+            <input type="text" id="userInput" placeholder="بنووسە لێرە...">
+            <button onclick="checkUser()">پشکنین</button>
+        </div>
+        <div id="result" class="status">✅ ناوی تۆ لە داتابەیس هەیە!</div>
+    </div>
+
+    <script>
+        const SB_URL = "https://eyvygazxindbakmmxcnw.supabase.co";
+        const SB_KEY = "sb_publishable_YFqFZQQ1_g2e-SPijV8koQ_k8szZ_xQ"; 
+        const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
+
+        async function checkUser() {
+            const val = document.getElementById('userInput').value;
+            const btn = document.querySelector('button');
+            btn.innerText = "چاوەڕوانبە...";
+
+            const { data, error } = await supabaseClient
+                .from('hshshsh')
+                .select('*')
+                .eq('Mhamad ahma', val)
+                .single();
+
+            if (data) {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+            } else {
+                alert("ئەم ناوە نەدۆزرایەوە!");
+                btn.innerText = "پشکنین";
+            }
+        }
+    </script>
+</body>
+</html>
